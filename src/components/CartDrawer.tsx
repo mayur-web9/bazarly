@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import {
   ArrowRight,
   Check,
@@ -13,7 +13,11 @@ import { MAX_QTY, useCart } from "../context/CartContext";
 import { useModal } from "../hooks/useModal";
 import { formatINR } from "../lib/format";
 
-export function CartDrawer() {
+interface CartDrawerProps {
+  onCheckout: () => void;
+}
+
+export function CartDrawer({ onCheckout }: CartDrawerProps) {
   const {
     entries,
     count,
@@ -31,13 +35,8 @@ export function CartDrawer() {
   } = useCart();
 
   const closeRef = useRef<HTMLButtonElement>(null);
-  const [demoNotice, setDemoNotice] = useState(false);
 
   useModal(isOpen, closeCart, closeRef);
-
-  useEffect(() => {
-    if (!isOpen) setDemoNotice(false);
-  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -47,6 +46,11 @@ export function CartDrawer() {
   const handleStartShopping = () => {
     closeCart();
     document.getElementById("products")?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const handleCheckout = () => {
+    closeCart();
+    onCheckout();
   };
 
   return (
@@ -200,17 +204,11 @@ export function CartDrawer() {
               <button
                 type="button"
                 className="btn btn-primary btn-checkout"
-                onClick={() => setDemoNotice(true)}
+                onClick={handleCheckout}
               >
                 Checkout · {formatINR(total)}
                 <ArrowRight size={18} aria-hidden="true" />
               </button>
-
-              {demoNotice && (
-                <p className="cart-demo-note" role="status">
-                  This is a frontend demo. No payment was started.
-                </p>
-              )}
 
               <div className="cart-foot-links">
                 <button type="button" onClick={closeCart}>

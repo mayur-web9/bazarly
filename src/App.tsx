@@ -2,6 +2,7 @@ import { useCallback, useMemo, useState } from "react";
 import { BottomNav } from "./components/BottomNav";
 import { CartDrawer } from "./components/CartDrawer";
 import { Categories } from "./components/Categories";
+import { Checkout } from "./components/Checkout";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
@@ -30,6 +31,7 @@ export default function App() {
   const [priceBand, setPriceBand] = useState<PriceBandId>("all");
   const [sort, setSort] = useState<SortOption>("featured");
   const [quickViewId, setQuickViewId] = useState<string | null>(null);
+  const [checkoutOpen, setCheckoutOpen] = useState(false);
   const loading = useInitialLoading();
   useRevealOnScroll();
 
@@ -57,6 +59,7 @@ export default function App() {
   };
 
   const closeQuickView = useCallback(() => setQuickViewId(null), []);
+  const closeCheckout = useCallback(() => setCheckoutOpen(false), []);
 
   return (
     <ToastProvider>
@@ -88,8 +91,9 @@ export default function App() {
           <Footer />
           <BottomNav />
           <QuickView product={quickViewProduct} onClose={closeQuickView} />
-          <CartDrawer />
+          <CartDrawer onCheckout={() => setCheckoutOpen(true)} />
           <WishlistDrawer />
+          <Checkout isOpen={checkoutOpen} onClose={closeCheckout} />
           <Toast />
         </WishlistProvider>
       </CartProvider>
