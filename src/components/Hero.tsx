@@ -17,13 +17,13 @@ export function Hero() {
             New season · 2026 drop
           </p>
           <h1 id="hero-title">
-            Everyday things,
+            Everyday things
             <br />
-            <em>elevated.</em>
+            <em>elevated</em>
           </h1>
           <p className="hero-lead">
-            A small-batch bazaar for the things you use every day. Honest prices,
-            thoughtful design, and a courier that actually shows up.
+            A small-batch bazaar for the things you use every day. Honest prices and a
+            courier that shows up.
           </p>
 
           <div className="hero-cta">
