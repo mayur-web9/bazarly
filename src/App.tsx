@@ -1,4 +1,5 @@
 import { useCallback, useMemo, useState } from "react";
+import { Analytics } from "@vercel/analytics/react";
 import { BottomNav } from "./components/BottomNav";
 import { CartDrawer } from "./components/CartDrawer";
 import { Categories } from "./components/Categories";
@@ -95,6 +96,7 @@ export default function App() {
           <WishlistDrawer />
           <Checkout isOpen={checkoutOpen} onClose={closeCheckout} />
           <Toast />
+          <Analytics />
         </WishlistProvider>
       </CartProvider>
     </ToastProvider>
